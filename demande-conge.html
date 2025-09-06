@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Nouvelle demande de congé</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">FLEXIDAYS</div>
+    <nav>
+      <a href="index.html">Tableau de bord</a>
+      <a href="mes-conges.html">Mes congés</a>
+      <a href="demande-conge.html" class="active">Demande de congé</a>
+      <a href="Admin.html">Administration</a>
+    </nav>
+    <div class="profile">
+      <span>🔔</span>
+      <img src="IMG/dragon.jpg" alt="profil" class="avatar">
+    </div>
+  </header>
+
+
+  <main>
+    <section class="section">
+      <h1>Nouvelle demande de congé</h1>
+      <p class="subtitle">Remplissez le formulaire ci-dessous pour soumettre votre demande de congé.</p>
+
+    
+      <form class="card form-card fade-in" id="leaveForm">
+        <label>Date de début
+          <input type="date" name="start" required>
+        </label>
+
+        <label>Date de fin
+          <input type="date" name="end" required>
+        </label>
+
+        <label>Type de congé
+          <select name="type" required>
+            <option value="">Sélectionnez un type de congé</option>
+            <option>Congés payés</option>
+            <option>RTT</option>
+            <option>Formation</option>
+            <option>Autre</option>
+          </select>
+        </label>
+
+        <label>Justification
+          <textarea name="reason" maxlength="500" placeholder="Décrivez la raison de votre demande de congé..." rows="4"></textarea>
+        </label>
+        <small>Maximum 500 caractères</small>
+
+        <div class="info-box">
+          <strong>ℹ Information :</strong> Votre demande sera transmise à votre manager pour validation.
+          Vous recevrez une notification par email une fois la décision prise.
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn">✈ Soumettre la demande</button>
+          <button type="reset" class="btn btn-light">↺ Réinitialiser</button>
+        </div>
+      </form>
+
+     
+      <div class="card fade-in" style="margin-top:1.5rem;">
+        <h3>Mes dernières demandes</h3>
+        <ul class="recent-list">
+          <li>Congés payés <span>15/03/2025 – 19/03/2025</span> <span class="badge pending">En attente</span></li>
+          <li>Congé personnel <span>08/02/2025 – 08/02/2025</span> <span class="badge approved">Approuvé</span></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+
+  <footer class="footer">
+    <div>
+      <h4>Ressources Humaines</h4>
+      <p>Service RH<br>rh@entreprise.com<br>01 23 45 67 89</p>
+    </div>
+    <div>
+      <h4>Adresse</h4>
+      <p>123 Rue de l'Entreprise<br>75001 Paris<br>France</p>
+    </div>
+    <div>
+      <h4>Liens utiles</h4>
+      <p><a href="#">Règlement intérieur</a><br><a href="#">Convention collective</a><br><a href="#">Support IT</a></p>
+    </div>
+    <div>
+      <h4>Urgence</h4>
+      <p>urgence@entreprise.com<br>06 12 34 56 78</p>
+    </div>
+  </footer>
+
+
+  <script src="app.js"></script>
+</body>
+</html>

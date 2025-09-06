@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>FLEXIDAYS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="brand">FLEXIDAYS</div>
+    <nav>
+      <a href="index.html" class="active">Tableau de bord</a>
+      <a href="mes-conges.html">Mes congés</a>
+      <a href="demande-conge.html">Demande de congé</a>
+      <a href="Admin.html">Administration</a>
+    </nav>
+    <div class="profile">
+      <span class="notif">🔔</span>
+      <img src="IMG/dragon.jpg" alt="profil" class="avatar">
+    </div>
+  </header>
+
+ 
+  <main>
+    <section class="section fade-in">
+      <h1>Tableau de bord</h1>
+      <p class="subtitle">Bienvenue, gérez vos congés et suivez vos demandes.</p>
+
+      <div class="card notif-card">
+        <strong>🔴 Fermeture exceptionnelle :</strong>
+        Les bureaux seront fermés le 15 mars 2025 pour maintenance.
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <h3>Solde de congés</h3>
+          <ul>
+            <li>Congés payés : <b>25 jours</b></li>
+            <li>RTT : <b>8 jours</b></li>
+            <li>Congés maladie : <b>5 jours</b></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Demandes en cours</h3>
+          <ul>
+            <li>En attente : <b>2</b></li>
+            <li>Approuvées : <b>5</b></li>
+            <li>Refusées : <b>0</b></li>
+          </ul>
+        </div>
+
+        <div class="card">
+          <h3>Prochains congés</h3>
+          <ul>
+            <li>Congés d’été : 15-30 juillet 2025</li>
+            <li>Pont de mai : 1-2 mai 2025</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="quick-actions">
+        <button class="btn">➕ Nouvelle demande</button>
+        <button class="btn">📋 Mes congés</button>
+        <button class="btn">📊 Statistiques</button>
+        <button class="btn">⚙ Paramètres</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>
+      <h4>Ressources Humaines</h4>
+      <p>Service RH<br>rh@entreprise.com<br>01 23 45 67 89</p>
+    </div>
+    <div>
+      <h4>Adresse</h4>
+      <p>123 Rue de l'Entreprise<br>75001 Paris<br>France</p>
+    </div>
+    <div>
+      <h4>Liens utiles</h4>
+      <p><a href="#">Règlement intérieur</a><br><a href="#">Convention collective</a><br><a href="#">Support IT</a></p>
+    </div>
+    <div>
+      <h4>Urgence</h4>
+      <p>urgence@entreprise.com<br>06 12 34 56 78</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
