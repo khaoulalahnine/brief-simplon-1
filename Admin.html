@@ -1,139 +1,84 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <title>RH Dashboard</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <title>RH Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 
-  <header class="navbar">
-    <div class="brand">FLEXIDAYS</div>
-    <nav>
-      <a href="index.html">Tableau de bord</a>
-      <a href="mes-conges.html">Mes congés</a>
-      <a href="demande-conge.html">Demande de congé</a>
-      <a href="Admin.html" class="active" > Administration</a>
-    </nav>
-    <div class="profile">
-      <span>🔔</span>
-      <img src="IMG/dragon.jpg" alt="profil" class="avatar">
-      
-    </div>
-  </header>
-
-
-
-
-  
-  <main class="p-6 max-w-6xl mx-auto">
-
-    <h1 class="text-2xl font-semibold mb-2">Gestion des congés</h1>
-    <p class="text-gray-600 mb-6">Gérez toutes les demandes de congés des employés</p>
-
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-      <div class="bg-white shadow rounded p-4 text-center">
-        <div class="text-xl font-bold">12</div>
-        <div class="text-gray-600">En attente</div>
-      </div>
-      <div class="bg-white shadow rounded p-4 text-center">
-        <div class="text-xl font-bold">45</div>
-        <div class="text-gray-600">Approuvées</div>
-      </div>
-      <div class="bg-white shadow rounded p-4 text-center">
-        <div class="text-xl font-bold">3</div>
-        <div class="text-gray-600">Refusées</div>
-      </div>
-      <div class="bg-white shadow rounded p-4 text-center">
-        <div class="text-xl font-bold">60</div>
-        <div class="text-gray-600">Total ce mois</div>
-      </div>
-    </div>
-
-    <div class="flex justify-between items-center mb-4">
-      <div>
-        <select class="border rounded px-3 py-1 text-sm">
-          <option>Tous les statuts</option>
-          <option>En attente</option>
-          <option>Approuvées</option>
-          <option>Refusées</option>
-        </select>
-      </div>
-      <input type="text" placeholder="Rechercher un employé..."
-             class="border rounded px-3 py-1 text-sm w-60">
-    </div>
-
-    <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-      
-      <div class="bg-white shadow rounded p-4">
-        <div class="flex justify-between items-center mb-2">
-          <h3 class="font-semibold">Marie Dubois</h3>
-          <span class="bg-yellow-400 text-xs text-black px-2 py-1 rounded">En attente</span>
+<body>
+    <header class="navbar">
+        <div class="brand">FLEXIDAYS</div>
+        <nav>
+            <a href="index.html">Tableau de bord</a>
+            <a href="mes-conges.html">Mes congés</a>
+            <a href="demande-conge.html">Demande de congé</a>
+            <a href="Admin.html" class="active">Administration</a>
+        </nav>
+        <div class="profile">
+            <span>🔔</span>
+            <img src="IMG/dragon.jpg" alt="profil" class="avatar">
         </div>
-        <p class="text-sm text-gray-600">Congés payés du 15 Jan 2025 au 22 Jan 2025 (5 jours)</p>
-        <div class="flex gap-2 mt-3">
-          <button class="bg-[#e63946] text-white text-sm px-3 py-1 rounded hover:bg-[#d62839]">Approuver</button>
-          <button class="bg-gray-200 text-sm px-3 py-1 rounded hover:bg-gray-300">Refuser</button>
-        </div>
-      </div>
+    </header>
 
-     
-      <div class="bg-white shadow rounded p-4">
-        <div class="flex justify-between items-center mb-2">
-          <h3 class="font-semibold">Pierre Martin</h3>
-          <span class="bg-yellow-400 text-xs text-black px-2 py-1 rounded">En attente</span>
-        </div>
-        <p class="text-sm text-gray-600">Congé maladie du 20 Jan 2025 au 21 Jan 2025 (2 jours)</p>
-        <div class="flex gap-2 mt-3">
-          <button class="bg-[#e63946] text-white text-sm px-3 py-1 rounded hover:bg-[#d62839]">Approuver</button>
-          <button class="bg-gray-200 text-sm px-3 py-1 rounded hover:bg-gray-300">Refuser</button>
-        </div>
-      </div>
+    <main class="p-6 max-w-6xl mx-auto">
+        <h1 class="text-2xl font-semibold mb-2">Gestion des congés</h1>
+        <p class="text-gray-600 mb-6">Gérez toutes les demandes de congés des employés</p>
 
-     
-      <div class="bg-white shadow rounded p-4">
-        <div class="flex justify-between items-center mb-2">
-          <h3 class="font-semibold">Sophie Laurent</h3>
-          <span class="bg-green-500 text-xs text-white px-2 py-1 rounded">Approuvé</span>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-white shadow rounded p-4 text-center">
+                <div class="text-xl font-bold">12</div>
+                <div class="text-gray-600">En attente</div>
+            </div>
+            <div class="bg-white shadow rounded p-4 text-center">
+                <div class="text-xl font-bold">45</div>
+                <div class="text-gray-600">Approuvées</div>
+            </div>
+            <div class="bg-white shadow rounded p-4 text-center">
+                <div class="text-xl font-bold">3</div>
+                <div class="text-gray-600">Refusées</div>
+            </div>
+            <div class="bg-white shadow rounded p-4 text-center">
+                <div class="text-xl font-bold">60</div>
+                <div class="text-gray-600">Total ce mois</div>
+            </div>
         </div>
-        <p class="text-sm text-gray-600">Congés payés du 25 Jan 2025 au 05 Fév 2025 (8 jours)</p>
-        <div class="flex gap-2 mt-3">
-          <button class="bg-gray-200 text-sm px-3 py-1 rounded hover:bg-gray-300">Voir</button>
+
+        <div class="flex justify-between items-center mb-4">
+            <div>
+               <select id="statusFilter">
+  <option value="Tous les statuts">Tous les statuts</option>
+  <option value="En attente">En attente</option>
+  <option value="Approuvée">Approuvée</option>
+  <option value="Refusée">Refusée</option>
+</select>
+
+            </div>
+            <input type="text" placeholder="Rechercher un employé..." class="border rounded px-3 py-1 text-sm w-60">
         </div>
-      </div>
-    </div>
 
-    <div class="flex justify-between items-center mt-6">
-      <span class="text-sm text-gray-600">Affichage de 1 à 4 sur 60 demandes</span>
-      <div class="flex gap-2">
-        <button class="px-3 py-1 border rounded text-sm">Précédent</button>
-        <button class="px-3 py-1 border rounded bg-[#e63946] text-white text-sm">1</button>
-        <button class="px-3 py-1 border rounded text-sm">2</button>
-        <button class="px-3 py-1 border rounded text-sm">3</button>
-        <button class="px-3 py-1 border rounded text-sm">Suivant</button>
-      </div>
-    </div>
+<div id="adminCards" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 card-fixed-container"></div>            </div>
 
-  </main>
+        <div class="pagination flex items-center mt-4 w-full">
+            <span id="pageInfo" class="text-sm text-gray-600 ml-6">Affichage de 1 à 4 sur 60 demandes</span>
+            <div class="flex gap-2 ml-4">
+                <button id="prevBtn" class="px-3 py-1 border rounded text-sm">Précédent</button>
+                <button class="px-3 py-1 border rounded bg-[#e63946] text-white text-sm pageBtn">1</button>
+                <button class="px-3 py-1 border rounded text-sm pageBtn">2</button>
+                <button class="px-3 py-1 border rounded text-sm pageBtn">3</button>
+                <button id="nextBtn" class="px-3 py-1 border rounded text-sm">Suivant</button>
+            </div>
+        </div>
+    </main>
 
-   
-  <footer class="footer">
-    <div>
-      <h4>Ressources Humaines</h4>
-      <p>Service RH<br>rh@entreprise.com<br>01 23 45 67 89</p>
-    </div>
-    <div>
-      <h4>Adresse</h4>
-      <p>123 Rue de l'Entreprise<br>75001 Paris<br>France</p>
-    </div>
-    <div>
-      <h4>Liens utiles</h4>
-      <p><a href="#">Règlement intérieur</a><br><a href="#">Convention collective</a><br><a href="#">Support IT</a></p>
-    </div>
-    <div>
-      <h4>Urgence</h4>
-      <p>urgence@entreprise.com<br>06 12 34 56 78</p>
-    </div>
-  </footer>
+    <footer class="footer">
+        <div><h4>Ressources Humaines</h4><p>Service RH<br>rh@entreprise.com<br>01 23 45 67 89</p></div>
+        <div><h4>Adresse</h4><p>123 Rue de l'Entreprise<br>75001 Paris<br>France</p></div>
+        <div><h4>Liens utiles</h4><p><a href="#">Règlement intérieur</a><br><a href="#">Convention collective</a><br><a href="#">Support IT</a></p></div>
+        <div><h4>Urgence</h4><p>urgence@entreprise.com<br>06 12 34 56 78</p></div>
+    </footer>
+    <script src="admin.js"></script>
 </body>
 </html>

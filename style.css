@@ -8,7 +8,7 @@ body {
 
 
 :root {
-  --brand: #e63946;  
+  --brand: #f42116;  
   --light: #ffffff;
   --gray: #f2f2f2;
   --shadow: 0 4px 10px rgba(0,0,0,0.1);
@@ -77,10 +77,57 @@ h1 {
   margin-bottom: 1rem;
 }
 
-.notif-card {
+/* .notif-card {
   border-left: 5px solid var(--brand);
+} */
+.notif-wrapper {
+  display: flex;           /* باش نقدر نحركو الكروت كـ slider */
+  overflow: hidden;        /* باش مايبانوش الكروت برا الإطار */
+  width: 100%;
 }
 
+.notif-card {
+  flex: 0 0 100%;          /* كل notification تاخد 100% من العرض */
+  background: #fff;
+  border-left: 5px solid var(--brand);
+  padding: 1rem;
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+  transition: transform 0.5s ease; /* sliding animation */
+  min-height: 60px;
+}
+
+/* نحيد display:none و position:absolute و active class */
+
+.notif-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* خلي الأزرار على الجوانب */
+  margin-bottom: 1rem;
+  position: relative;
+}
+
+.notif-btn {
+  background: var(--brand);  /* اللون الأحمر */
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 40px;   /* حجم أكبر شوية */
+  height: 40px;
+  cursor: pointer;
+  font-size: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow);
+  transition: background 0.3s, transform 0.2s;
+  margin: 0 10px; /* مسافة صغيرة بين الزر والـ carousel */
+}
+
+.notif-btn:hover {
+  background: #d62839; /* لون أحمر غامق عند hover */
+  transform: scale(1.1);
+}
 
 .grid {
   display: grid;
@@ -236,3 +283,59 @@ h1 {
 }
 .recent-list li:last-child { border-bottom: none; }
 
+.pagination {
+  display: flex;
+  justify-content: space-between; /* page info left, buttons right */
+  align-items: center;
+  margin-top: 1rem;
+  flex-wrap: wrap; /* ila l'écran sghar ykhdem wrap */
+  gap: 0.5rem;
+}
+
+/* Ensure the card has a fixed height and uses flexbox for internal layout */
+.card-fixed {
+    height: 250px; /* Adjust this value as needed */
+    display: flex;
+    flex-direction: column;
+}
+
+/* This class will constrain the text within the card's boundaries */
+.text-constrain {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+/* Container des cards pour flex sur plusieurs cards */
+.card-fixed-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+/* Card */
+.card-fixed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px; /* hauteur fixe pour aligner les cards */
+  padding: 1rem;
+  background-color: #fff;
+  border-radius: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Badge positionné en haut à droite */
+.card-fixed .badge {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  padding: 0.25rem 0.5rem;
+  border-radius: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: bold;
+}
+.badge.pending { background-color: #facc15; color: #000; }
+.badge.approved { background-color: #16a34a; color: #fff; }
+.badge.rejected { background-color: #dc2626; color: #fff; }

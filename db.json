@@ -1,0 +1,35 @@
+{
+  "conges": [
+    {
+      "id": "f70e",
+      "nom": "SARA BELKACEM",
+      "profession": "DEVELOPEUR FRONT END",
+      "start": "2027-04-12",
+      "end": "2028-06-03",
+      "type": "Formation",
+      "reason": "LAL",
+      "status": "En attente"
+    },
+    {
+      "id": "ca10",
+      "nom": "KHAOULA LAHNINE",
+      "profession": "DEVELOPEUR FULL STACK",
+      "start": "2027-03-09",
+      "end": "2029-06-08",
+      "type": "FORMATION",
+      "reason": "KOL",
+      "status": "Approuvée"
+    },
+    {
+      "id": "d8cd",
+      "nom": "KHAOULA LAHNINE",
+      "profession": "DEVELOPEUR FULL STACK",
+      "start": "0005-03-12",
+      "end": "0578-06-06",
+      "type": "FORMATIN",
+      "reason": "DGHGHFHFGH",
+      "status": "En attente",
+      "days": "0"
+    }
+  ]
+}

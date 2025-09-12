@@ -4,89 +4,40 @@
   <meta charset="UTF-8">
   <title>Mes congés</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
 </head>
 <body>
- 
-  <header class="navbar">
-    <div class="brand">FLEXIDAYS</div>
-    <nav>
-      <a href="index.html">Tableau de bord</a>
-      <a href="mes-conges.html" class="active">Mes congés</a>
-      <a href="demande-conge.html">Demande de congé</a>
-      <a href="Admin.html">Administration</a>
-    </nav>
-    <div class="profile">
-      <span>🔔</span>
-      <img src="IMG/dragon.jpg" alt="profil" class="avatar">
-      
+<header class="navbar">
+  <div class="brand">FLEXIDAYS</div>
+  <nav>
+    <a href="index.html">Tableau de bord</a>
+    <a href="mes-conges.html" class="active">Mes congés</a>
+    <a href="demande-conge.html">Demande de congé</a>
+    <a href="Admin.html">Administration</a>
+  </nav>
+  <div class="profile">
+    <span>🔔</span>
+    <img src="IMG/dragon.jpg" alt="profil" class="avatar">
+  </div>
+</header>
+
+<main>
+  <section class="section">
+    <h1>Mes congés</h1>
+    <p class="subtitle">Consultez et gérez vos demandes de congés.</p>
+
+    <div class="grid summary" id="summary">
+      <div class="card"><h3>Solde restant</h3><p class="big" id="solde">0</p></div>
+      <div class="card"><h3>Approuvés</h3><p class="big" id="approuves">0</p></div>
+      <div class="card"><h3>En attente</h3><p class="big" id="attente">0</p></div>
+      <div class="card"><h3>Refusés</h3><p class="big" id="refuses">0</p></div>
     </div>
-  </header>
 
-  <main>
-    <section class="section">
-      <h1>Mes congés</h1>
-      <p class="subtitle">Consultez et gérez vos demandes de congés.</p>
+    <div id="leaveList" class="leave-list"></div>
+  </section>
+</main>
 
-      
-      <div class="grid summary">
-        <div class="card fade-in"><h3>Solde restant</h3><p class="big">23</p></div>
-        <div class="card fade-in"><h3>Approuvés</h3><p class="big">12</p></div>
-        <div class="card fade-in"><h3>En attente</h3><p class="big">2</p></div>
-        <div class="card fade-in"><h3>Refusés</h3><p class="big">1</p></div>
-      </div>
-
-      <div class="leave-list">
-        <div class="leave-item card fade-in">
-          <div class="leave-header">
-            <h4>Congés d’été <span class="badge pending">En attente</span></h4>
-            <div class="actions">
-              <button class="btn-small">✏ Modifier</button>
-              <button class="btn-small danger">✖ Annuler</button>
-            </div>
-          </div>
-          <p>Du 15 juillet 2025 au 29 juillet 2025 – <b>15 jours</b> – Congés payés</p>
-        </div>
-
-        <div class="leave-item card fade-in">
-          <div class="leave-header">
-            <h4>Pont de mai <span class="badge approved">Approuvé</span></h4>
-          </div>
-          <p>Du 2 mai 2025 au 2 mai 2025 – <b>1 jour</b> – Congés payés</p>
-          <small>Approuvé par Jean Martin</small>
-        </div>
-
-        <div class="leave-item card fade-in">
-          <div class="leave-header">
-            <h4>Congés de Pâques <span class="badge approved">Approuvé</span></h4>
-          </div>
-          <p>Du 14 avril 2025 au 18 avril 2025 – <b>5 jours</b> – Congés payés</p>
-          <small>Approuvé par Jean Martin</small>
-        </div>
-
-        <div class="leave-item card fade-in">
-          <div class="leave-header">
-            <h4>Formation urgente <span class="badge pending">En attente</span></h4>
-            <div class="actions">
-              <button class="btn-small">✏ Modifier</button>
-              <button class="btn-small danger">✖ Annuler</button>
-            </div>
-          </div>
-          <p>Du 10 mars 2025 au 12 mars 2025 – <b>3 jours</b> – Formation</p>
-        </div>
-
-        <div class="leave-item card fade-in">
-          <div class="leave-header">
-            <h4>Congés de Noël <span class="badge refused">Refusé</span></h4>
-          </div>
-          <p>Du 23 décembre 2024 au 2 janvier 2025 – <b>11 jours</b> – Congés payés</p>
-          <small class="refused-reason">Motif de refus : période de forte activité.</small>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  
-  <footer class="footer">
+<footer class="footer">
     <div>
       <h4>Ressources Humaines</h4>
       <p>Service RH<br>rh@entreprise.com<br>01 23 45 67 89</p>
@@ -105,7 +56,6 @@
     </div>
   </footer>
 
-
-  <script src="app.js"></script>
+<script src="mesconge.js"></script>
 </body>
 </html>

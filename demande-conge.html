@@ -4,6 +4,8 @@
   <meta charset="UTF-8">
   <title>Nouvelle demande de congé</title>
   <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+
 </head>
 <body>
 
@@ -27,43 +29,44 @@
       <h1>Nouvelle demande de congé</h1>
       <p class="subtitle">Remplissez le formulaire ci-dessous pour soumettre votre demande de congé.</p>
 
-    
-      <form class="card form-card fade-in" id="leaveForm">
-        <label>Date de début
-          <input type="date" name="start" required>
-        </label>
+    <form class="card form-card fade-in" id="leaveForm">
+  <label>Nom
+    <input type="text" name="nom" placeholder="Votre nom complet" required>
+  </label>
 
-        <label>Date de fin
-          <input type="date" name="end" required>
-        </label>
+  <label>Profession
+    <input type="text" name="profession" placeholder="Votre profession" required>
+  </label>
 
-        <label>Type de congé
-          <select name="type" required>
-            <option value="">Sélectionnez un type de congé</option>
-            <option>Congés payés</option>
-            <option>RTT</option>
-            <option>Formation</option>
-            <option>Autre</option>
-          </select>
-        </label>
+  <label>Date de début
+    <input type="date" name="start" required>
+  </label>
 
-        <label>Justification
-          <textarea name="reason" maxlength="500" placeholder="Décrivez la raison de votre demande de congé..." rows="4"></textarea>
-        </label>
-        <small>Maximum 500 caractères</small>
+  <label>Date de fin
+    <input type="date" name="end" required>
+  </label>
 
-        <div class="info-box">
-          <strong>ℹ Information :</strong> Votre demande sera transmise à votre manager pour validation.
-          Vous recevrez une notification par email une fois la décision prise.
-        </div>
+  <label>Type de congé
+    <select name="type" required>
+      <option value="">Sélectionnez un type de congé</option>
+      <option>Congés payés</option>
+      <option>RTT</option>
+      <option>Formation</option>
+      <option>Autre</option>
+    </select>
+  </label>
 
-        <div class="form-actions">
-          <button type="submit" class="btn">✈ Soumettre la demande</button>
-          <button type="reset" class="btn btn-light">↺ Réinitialiser</button>
-        </div>
-      </form>
+  <label>Justification
+    <textarea name="reason" maxlength="500" placeholder="Décrivez la raison de votre demande de congé..." rows="4"></textarea>
+  </label>
 
-     
+  <div class="form-actions">
+    <button type="submit" class="btn">✈ Soumettre la demande</button>
+    <button type="reset" class="btn btn-light">↺ Réinitialiser</button>
+  </div>
+</form>
+
+
       <div class="card fade-in" style="margin-top:1.5rem;">
         <h3>Mes dernières demandes</h3>
         <ul class="recent-list">
@@ -73,7 +76,6 @@
       </div>
     </section>
   </main>
-
 
   <footer class="footer">
     <div>
@@ -95,6 +97,6 @@
   </footer>
 
 
-  <script src="app.js"></script>
+  <script src="demande.js"></script>
 </body>
 </html>
